@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PinkPantry - Resep Sederhana</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <main class="container">
+
+            <header class="app-header">
+                <img src="images/pinkpantry.png" alt="PinkPantryLogo" class="app-logo">
+                <h2 class="app-title">PinkPantry</h2>
+            </header>
+
+            <h1>Buku Resep Sederhana 🍰</h1>
+            <p>Pilih resep di bawah ini untuk melihat cara membuatnya!</p>
+
+            <div class="select-wrapper">
+                <select id="recipe-select">
+                    <option value="">-- Pilih Resep Favoritmu --</option>
+                    <option value="mochi-strawberry">Mochi Strawberry Kenyal</option>
+                    <option value="pisang-goreng">Pisang Goreng Kriuk</option>
+                    <option value="cireng-ayam">Cireng Ayam Suwir</option>
+                    <option value="nasi-goreng">Nasi Goreng Ala Restoran</option>
+                    <option value="crepes">Crepes Renyah</option>
+                    <option value="cinnamon-roll">Cinnamon Roll</option>
+                    <option value="dimsum-keju">Dimsum Keju Lumer</option>
+                    <option value="sate-ayam">Sate Ayam Bumbu Kacang</option>
+                    <option value="tteokbokki">Tteokbokki Pedas Manis</option>
+                </select>
+            </div>
+
+            <div id="recipe-display">
+                </div>
+        </main>
+
+        <aside class="sidebar">
+            
+            <section class="sidebar-section">
+                <h3>✨ Rekomendasi Resep</h3>
+                <div class="recommendation-card recipe-link" data-key="ayam-lengkuas">
+                    <img src="images/ayam-goreng-lengkuas.jpg" alt="Ayam Goreng Lengkuas">
+                    <h4>Ayam Goreng Lengkuas</h4>
+                    <p>Renyah di luar, empuk di dalam, dengan serundeng lengkuas yang gurih.</p>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h3>🍿 Snacking Time!</h3>
+                <div class="list-container">
+                    <a href="#" class="list-item recipe-link" data-key="risol-mayo">
+                        <img src="images/risol-mayo.jpg" alt="Risol Mayo">
+                        <span>Risol Mayo Lumer</span>
+                    </a>
+                    <a href="#" class="list-item recipe-link" data-key="tahu-walik">
+                        <img src="images/tahu-walik.jpg" alt="Tahu Walik">
+                        <span>Tahu Walik Aci Pedas</span>
+                    </a>
+                    <a href="#" class="list-item recipe-link" data-key="bakwan-jagung">
+                        <img src="images/bakwan-jagung.jpg" alt="Bakwan Jagung">
+                        <span>Bakwan Jagung Kriuk</span>
+                    </a>
+                    <a href="#" class="list-item recipe-link" data-key="martabak-mini">
+                        <img src="images/martabak-mini.jpg" alt="Martabak Mini">
+                        <span>Martabak Mini Manis</span>
+                    </a>
+                    <a href="#" class="list-item recipe-link" data-key="seblak-ceker">
+                        <img src="images/seblak-ceker.jpg" alt="Seblak Ceker">
+                        <span>Seblak Ceker Mercon</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h3>🍰 Aneka Kue</h3>
+                <div class="list-container">
+                    <a href="#" class="list-item recipe-link" data-key="bolu-pandan">
+                        <img src="images/bolu.jpg" alt="Bolu Pandan">
+                        <span>Bolu Pandan Santan</span>
+                    </a>
+                    <a href="#" class="list-item recipe-link" data-key="nastar-keju">
+                        <img src="images/nastar.jpg" alt="Nastar">
+                        <span>Nastar Keju Premium</span>
+                    </a>
+                    <a href="#" class="list-item recipe-link" data-key="brownies-fudgy">
+                        <img src="images/brownies.jpg" alt="Brownies">
+                        <span>Brownies Coklat Fudgy</span>
+                    </a>
+                    <a href="#" class="list-item recipe-link" data-key="kue-lapis">
+                        <img src="images/kue-lapis.jpg" alt="Kue Lapis">
+                        <span>Kue Lapis Tepung Beras</span>
+                    </a>
+                    <a href="#" class="list-item recipe-link" data-key="putri-salju">
+                        <img src="images/putri-salju.jpg" alt="Putri Salju">
+                        <span>Putri Salju Lumer</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h3>💖 Review Jujur</h3>
+                <div class="review-card">
+                    <p class="review-text">"Resep Nastarnya juara banget! Lumer di mulut, keluarga suka semua."</p>
+                    <p class="review-author">⭐⭐⭐⭐⭐ — Kak Sarah</p>
+                </div>
+                <div class="review-card">
+                    <p class="review-text">"Seblaknya beneran pedes nampol tapi bikin nagih. Makasih PinkPantry!"</p>
+                    <p class="review-author">⭐⭐⭐⭐⭐ — Dinda A.</p>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h3>💡 Q & A</h3>
+                <div class="qa-box">
+                    <p class="question"><strong>Q:</strong> Apakah resep di sini halal?</p>
+                    <p class="answer"><strong>A:</strong> Tentu saja! 100% bahan yang direkomendasikan halal.</p>
+                    <hr class="qa-divider">
+                    <p class="question"><strong>Q:</strong> Boleh request resep diet?</p>
+                    <p class="answer"><strong>A:</strong> Boleh banget! Chat admin di bawah ya untuk request.</p>
+                </div>
+            </section>
+
+            <section class="sidebar-section">
+                <h3>☎️ Kontak Kami</h3>
+                <div class="contact-box">
+                    <p>Punya pertanyaan atau saran resep?</p>
+                    <p class="phone-number">WA: 0884-0884-9048</p>
+                </div>
+            </section>
+
+        </aside>
+
+    </div> <footer class="app-footer">
+        <p>&copy; 2025 PinkPantry</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

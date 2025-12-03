@@ -1,0 +1,374 @@
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap');
+
+/* ----- Variabel Warna ----- */
+:root {
+    --bg-cream: #FFFBF0;      /* Light Cream untuk background */
+    --accent-pink: #FADADD;   /* Baby Pink untuk aksen */
+    --border-pink: #F8C8D2;   /* Pink sedikit lebih tua untuk border */
+    --text-dark: #5D4037;     /* Coklat tua untuk teks */
+    --bg-card: #FFFFFF;       /* Putih bersih untuk card */
+}
+
+/* ----- Global Reset & Body Styling ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Pacifico', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* ----- Wrapper Layout Utama (2 Kolom) ----- */
+.page-wrapper {
+    display: flex;
+    flex-direction: row; /* Kolom utama & sidebar berdampingan */
+    align-items: flex-start; /* Rata atas */
+    gap: 2rem; /* Jarak antara konten utama dan sidebar */
+    width: 100%;
+    max-width: 1200px; /* Lebar maksimum halaman */
+}
+
+/* ----- Kontainer Utama (Kolom Kiri) ----- */
+.container {
+    flex: 2; /* Mengambil 2/3 bagian lebar */
+    max-width: 100%;
+    background: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(223, 194, 194, 0.4);
+    border: 1px solid var(--border-pink);
+}
+
+/* ----- Header Aplikasi ----- */
+.app-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.app-logo {
+    width: 40px;
+    height: 40px;
+    margin-right: 12px;
+}
+
+.app-title {
+    font-family: 'Pacifico', cursive;
+    font-size: 2.2rem;
+    color: var(--text-dark);
+    font-weight: 400;
+}
+
+/* ----- Styling Konten di Kolom Kiri ----- */
+h1 {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+.container > p {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+#recipe-select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-cream);
+    border: 2px solid var(--border-pink);
+    border-radius: 10px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+
+.select-wrapper::after {
+    content: '▼';
+    font-size: 0.8rem;
+    color: var(--text-dark);
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* ----- Area Tampilan Resep (Animasi) ----- */
+#recipe-display {
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s ease-out, transform 0.4s ease-out;
+}
+
+#recipe-display.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.recipe-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border-pink);
+    box-shadow: 0 4px 15px rgba(223, 194, 194, 0.5);
+}
+
+#recipe-display h3 {
+    font-weight: 600;
+    border-bottom: 2px solid var(--accent-pink);
+    padding-bottom: 8px;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+#recipe-display ul, 
+#recipe-display ol {
+    padding-left: 20px;
+    line-height: 1.8;
+    font-weight: 300;
+}
+
+#recipe-display li {
+    margin-bottom: 0.5rem;
+}
+
+/* ----- Styling Sidebar (Kolom Kanan) ----- */
+.sidebar {
+    flex: 1; /* Mengambil 1/3 bagian lebar */
+    background: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(223, 194, 194, 0.4);
+    border: 1px solid var(--border-pink);
+}
+
+.sidebar-section {
+    margin-bottom: 2rem;
+}
+
+.sidebar h3 {
+    font-weight: 600;
+    font-size: 1.1rem;
+    border-bottom: 2px solid var(--accent-pink);
+    padding-bottom: 8px;
+    margin-bottom: 1.5rem;
+}
+
+/* Styling Kartu Rekomendasi */
+.recommendation-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recommendation-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 10px rgba(223, 194, 194, 0.5);
+}
+
+.recommendation-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border-pink);
+}
+
+.recommendation-card h4 {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.recommendation-card p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    line-height: 1.5;
+}
+
+/* Styling List Item (Cemilan & Kue) */
+.list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem;
+    background-color: var(--bg-cream);
+    border: 1px solid var(--border-pink);
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.list-item:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 10px rgba(223, 194, 194, 0.5);
+}
+
+.list-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.list-item span {
+    font-weight: 400;
+}
+
+/* ----- Styling Review Card ----- */
+.review-card {
+    background-color: #FFF0F5; /* Pink sangat muda */
+    border-left: 4px solid var(--accent-pink); /* Garis tebal di kiri */
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.review-text {
+    font-style: italic;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.review-author {
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-align: right;
+    color: #D8829D; /* Pink agak tua untuk nama */
+}
+
+/* ----- Styling Q&A Box ----- */
+.qa-box {
+    background-color: white;
+    border: 1px dashed var(--border-pink);
+    border-radius: 10px;
+    padding: 1rem;
+}
+
+.qa-box .question {
+    color: var(--accent-pink); /* Huruf Q warna pink */
+    margin-bottom: 0.2rem;
+}
+
+.qa-box .answer {
+    font-weight: 300;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.qa-divider {
+    border: 0;
+    border-top: 1px solid var(--border-pink);
+    margin: 0.8rem 0;
+    opacity: 0.5;
+}
+
+/* ----- Styling Contact Box ----- */
+.contact-box {
+    text-align: center;
+    background-color: var(--accent-pink);
+    color: white; /* Teks putih agar kontras */
+    padding: 1.5rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(250, 218, 221, 0.6);
+}
+
+.contact-box p {
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+}
+
+.contact-box .phone-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    margin-top: 0.5rem;
+    background-color: white;
+    color: var(--text-dark);
+    padding: 0.5rem;
+    border-radius: 8px;
+    display: inline-block; /* Agar background mengikuti teks */
+}
+
+/* ----- Footer Copyright ----- */
+.app-footer {
+    text-align: center;
+    margin-top: 2rem;
+    width: 100%;
+}
+
+.app-footer p {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--text-dark);
+    opacity: 0.7;
+}
+
+/* ----- Responsif (Tablet & Mobile) ----- */
+@media (max-width: 900px) {
+    .page-wrapper {
+        flex-direction: column; /* Layout jadi bertumpuk vertikal */
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem;
+    }
+    
+    .container, .sidebar {
+        padding: 1.5rem;
+        margin-top: 0; 
+    }
+
+    .app-title {
+        font-size: 1.8rem;
+    }
+
+    .app-logo {
+        width: 30px;
+        height: 30px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .recipe-image {
+        height: 180px;
+    }
+
+    .app-footer {
+        margin-top: 1.5rem;
+    }
+}
